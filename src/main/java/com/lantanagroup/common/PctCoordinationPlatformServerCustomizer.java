@@ -8,7 +8,6 @@ import com.lantanagroup.notification.PctSubscriptionTopicProfileInterceptor;
 import com.lantanagroup.notification.SubscriptionNotificationInterceptor;
 import com.lantanagroup.providers.GfeCoordinationRequestProvider;
 import com.lantanagroup.providers.GfeRetrieveOperation;
-import com.lantanagroup.providers.SystemValidateProvider;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Conditional;
@@ -48,7 +47,6 @@ public class PctCoordinationPlatformServerCustomizer {
     interceptorService.registerInterceptor(subscriptionNotificationInterceptor);
     restfulServer.registerProviders(
         new GfeRetrieveOperation(restfulServer.getFhirContext(), daoRegistry),
-        new GfeCoordinationRequestProvider(daoRegistry),
-        new SystemValidateProvider(daoRegistry));
+        new GfeCoordinationRequestProvider(daoRegistry));
   }
 }
